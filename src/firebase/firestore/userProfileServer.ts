@@ -1,6 +1,6 @@
 import { firestore } from '../firebase-admin';
 import { UserProfile } from './userProfile';
-import * as admin from 'firebase-admin';
+import { FieldValue } from 'firebase-admin/firestore';
 
 // Server-side user profile functions using Firebase Admin SDK
 
@@ -53,7 +53,7 @@ export async function updateUserCreditsServer(uid: string, creditsChange: number
     try {
       // Use Admin SDK's FieldValue.increment - correct syntax
       await userRef.update({
-        credits: admin.firestore.FieldValue.increment(creditsChange)
+        credits: FieldValue.increment(creditsChange)
       });
       
       result = true;
